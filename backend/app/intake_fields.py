@@ -312,18 +312,138 @@ class ProtestInput(Intake):
         default=None,
     )
     field_5: str | None = Field(
-        alias='登记编号',
+        alias='场次编号',
         default=None,
     )
     field_6: str | None = Field(
-        alias='负责人',
+        alias='登记编号',
         default=None,
     )
     field_7: str | None = Field(
-        alias='生效版本',
+        alias='负责人',
         default=None,
     )
     field_8: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_9: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
+class ProtestDelegationInput(Intake):
+    '裁判组在申诉处理中核对代表队和争议场次，由负责人执行确认委托。'
+    field_1: str = Field(
+        alias='代表队',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='争议场次',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='受托人',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='委托人',
+        min_length=1,
+    )
+    field_5: str | None = Field(
+        alias='代理权限',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='承接委托',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_9: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
+class ProtestReceiptInput(Intake):
+    '裁判组在申诉处理中核对关联申诉和受理状态，由负责人执行签发回执。'
+    field_1: str = Field(
+        alias='关联申诉',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='代表队',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='争议场次',
+        min_length=1,
+    )
+    field_4: str | None = Field(
+        alias='回执编号',
+        default=None,
+    )
+    field_5: str | None = Field(
+        alias='受理状态',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='受理人',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='失效时间',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
+class ProtestMaterialInput(Intake):
+    '裁判组在申诉处理中核对申诉ID和材料名称，由负责人执行受理材料。'
+    field_1: str = Field(
+        alias='申诉ID',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='争议场次',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='代表队',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='发送人',
+        min_length=1,
+    )
+    field_5: str = Field(
+        alias='材料名称',
+        min_length=1,
+    )
+    field_6: str | None = Field(
+        alias='材料摘要',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='委托编号',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='回执编号',
+        default=None,
+    )
+    field_9: str | None = Field(
         alias='备注说明',
         default=None,
     )
@@ -663,6 +783,9 @@ PAYLOADS = {
     'score_entry': ScoreEntryInput,
     'ranking': RankingInput,
     'protest': ProtestInput,
+    'protest_delegation': ProtestDelegationInput,
+    'protest_receipt': ProtestReceiptInput,
+    'protest_material': ProtestMaterialInput,
     'award': AwardInput,
     'timeline': TimelineInput,
     'equipment': EquipmentInput,

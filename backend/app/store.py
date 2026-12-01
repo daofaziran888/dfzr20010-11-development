@@ -37,6 +37,9 @@ class Store:
         if active:
             # Reentrant: use existing DB connection for nested edits
             db, _current, _records = active
+            db.execute(
+                "INSERT OR IGNORE INTO modules VALUES (?,?)", (module, "[]")
+            )
             records = self.read(db, module)
             token = self.active.set((db, module, records))
             try:
@@ -50,6 +53,9 @@ class Store:
         else:
             with closing(self.connect()) as db, db:
                 db.execute("BEGIN IMMEDIATE")
+                db.execute(
+                    "INSERT OR IGNORE INTO modules VALUES (?,?)", (module, "[]")
+                )
                 records = self.read(db, module)
                 token = self.active.set((db, module, records))
                 try:
